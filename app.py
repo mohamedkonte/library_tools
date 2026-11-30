@@ -1,3 +1,4 @@
+from dotenv import load_dotenv
 import os
 import sys
 from pathlib import Path
@@ -13,8 +14,14 @@ from catalog import ToolCatalogService
 from reservation import ReservationService
 from email_service import EmailService
 
+
+load_dotenv(BASE_DIR / ".env")
+
 app = Flask(__name__, template_folder=str(BASE_DIR / "templates"))
-app.secret_key = os.getenv("FLASK_SECRET_KEY", "fallback-dev-key")
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
+
+if not app.secret_key:
+    raise RuntimeError("FLASK_SECRET_KEY is missing. Please configure your .env file.")
 
 # Wire components together
 repo = LibraryRepository()
