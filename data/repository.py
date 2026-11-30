@@ -1,3 +1,4 @@
+import os
 from account.member_account import Member
 from catalog.catalog import Tool
 
@@ -5,9 +6,17 @@ class LibraryRepository:
     """In-memory repository preloaded with sample data for prototype testing."""
 
     def __init__(self):
+        alice_password = os.getenv("DEMO_ALICE_PASSWORD")
+        bob_password = os.getenv("DEMO_BOB_PASSWORD")
+
+        if not alice_password or not bob_password:
+            raise RuntimeError(
+                "Demo account passwords are missing from the .env file."
+            )
+
         self.members = {
-            "M001": Member("M001", "Alice Johnson", "alice@example.com", "pass123", is_suspended=False),
-            "M002": Member("M002", "Bob Smith", "bob@example.com", "pass123", is_suspended=True),
+            "M001": Member("M001", "Alice Johnson", "alice@example.com", alice_password, is_suspended=False),
+            "M002": Member("M002", "Bob Smith", "bob@example.com", bob_password, is_suspended=True),
         }
         self.tools = {
             "T101": Tool("T101", "Estwing Axe", "Woodworking", available=True, image_url="images/ax2.png"),

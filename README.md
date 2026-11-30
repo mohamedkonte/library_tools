@@ -82,6 +82,36 @@ The `.env.example` file provides a configuration reference.
 
 SMTP configuration is optional for the prototype.
 
+### Environment Configuration
+
+Create a `.env` file in the project root using `.env.example` as a template.
+
+Generate a secret key:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Configure the following environment variables:
+
+```env
+FLASK_SECRET_KEY=<your-generated-secret-key>
+DEMO_ALICE_PASSWORD=<choose-a-password>
+DEMO_BOB_PASSWORD=<choose-a-password>
+```
+
+The application provides two demonstration accounts:
+
+| Email | Account Status |
+|---|---|
+| alice@example.com | Eligible to borrow |
+| bob@example.com | Suspended |
+
+Use the passwords configured in your local `.env` file to log in.
+
+Passwords are hashed using Werkzeug before being stored.
+The `.env` file is excluded from version control to protect credentials.
+
 ### 6. Run the application
 
 From the project root, run:
