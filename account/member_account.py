@@ -1,9 +1,10 @@
+from werkzeug.security import generate_password_hash, check_password_hash
 class Member:
     def __init__(self, member_id: str, name: str, email: str, password: str, is_suspended: bool = False):
         self.member_id = member_id
         self.name = name
         self.email = email
-        self.password = password
+        self.password = generate_password_hash(password)
         self.is_suspended = is_suspended
 
     def isEligibleToBorrow(self) -> bool:
@@ -22,7 +23,7 @@ class AccountService:
 
     def authenticate(self, email: str, password: str) -> Member:
         member = self.repository.get_member_by_email(email)
-        if not member or member.password != password:
+        if not member or not check_password_hash(member.password, password):
             raise ValueError("Invalid email or password.")
         return member
 
