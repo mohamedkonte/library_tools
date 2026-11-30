@@ -1,5 +1,5 @@
-from member_account import Member
-from catalog import Tool
+from account.member_account import Member
+from catalog.catalog import Tool
 
 class LibraryRepository:
     """In-memory repository preloaded with sample data for prototype testing."""

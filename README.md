@@ -2,7 +2,9 @@
 
 ## Project Overview
 
-Free Community Library Tools is a web application that allows community members to browse, reserve, and borrow tools from a community library.
+Free Community Library Tools is a web application that allows
+community members to browse, reserve, and borrow tools from
+a community library.
 
 ## Team Information
 
@@ -13,7 +15,7 @@ Free Community Library Tools is a web application that allows community members 
 
 ## Technologies Used
 
-- Python
+- Python 3.10+
 - Flask
 - HTML
 - CSS
@@ -24,10 +26,11 @@ Free Community Library Tools is a web application that allows community members 
 - Member registration and login
 - Tool catalog browsing
 - Tool availability checking
+- Member eligibility verification
 - Booking cart management
 - Tool reservation confirmation
-- Borrowing duration validation
-- Welcome email functionality (requires SMTP configuration)
+- Borrowing duration validation (1–7 days)
+- Welcome email functionality (optional SMTP configuration)
 
 ## Installation and Setup
 
@@ -66,55 +69,76 @@ python -m pip install -r requirements.txt
 
 ### 5. Configure environment variables
 
-Generate a secure Flask secret key by running:
+Generate a secure Flask secret key:
 
 ```bash
 python -c "import secrets; print('FLASK_SECRET_KEY=' + secrets.token_hex(32))" > .env
 ```
 
-The `.env` file stores sensitive configuration locally and must not be committed to GitHub. The `.env.example` file is provided as a configuration reference.
+The `.env` file stores sensitive configuration locally and
+must not be committed to GitHub.
+
+The `.env.example` file provides a configuration reference.
 
 SMTP configuration is optional for the prototype.
 
 ### 6. Run the application
 
+From the project root, run:
+
 ```bash
-python app.py
+python -m web_ui.app
 ```
 
 ### 7. Open the application
 
-Open your web browser and navigate to:
+Open your browser and navigate to:
 
-```text
 http://127.0.0.1:5000
-```
 
-To stop the application, press `Ctrl + C` in the terminal.
-```
+To stop the application, press Ctrl + C in the terminal.
 
 ## Project Structure
 
 ```text
 library_tools/
-├── docs/
+├── account/
+│   └── member_account.py
+├── catalog/
+│   └── catalog.py
+├── data/
+│   ├── repository.py
+│   └── email_service.py
+├── reservation/
+│   └── reservation.py
+├── staff/
+│   └── staff_service.py
+├── web_ui/
+│   └── app.py
 ├── static/
 ├── templates/
+├── docs/
+├── .env.example
 ├── .gitignore
-├── app.py
-├── catalog.py
-├── email_service.py
-├── member_account.py
-├── repository.py
-├── reservation.py
-├── staff_service.py
 ├── requirements.txt
 └── README.md
 ```
 
+## Architecture
+
+The application follows a layered architecture and uses
+the repository pattern.
+
+- account: Member registration, authentication, and eligibility.
+- catalog: Tool information and availability.
+- data: Data storage and email integration.
+- reservation: Reservation processing and borrowing rules.
+- staff: Staff operations and future return functionality.
+- web_ui: Web application routes and user interaction.
+
 ## Project Documentation
 
-The `docs/` folder contains the previous project deliverables:
+The docs/ folder contains the previous project deliverables:
 
 - Assignment 1: Software Requirements Specification
 - Assignment 2: UML Models
@@ -122,4 +146,13 @@ The `docs/` folder contains the previous project deliverables:
 
 ## Project Status
 
-This application is a working prototype developed for Assignment 4. Additional functionality and testing will be completed in future development stages.
+This application is a working prototype developed for
+Assignment 4.
+
+The core reservation use case is implemented, including
+validation and exception handling.
+
+The current prototype uses an in-memory repository.
+Persistent database storage, automated due-date reminders,
+staff return operations, and automatic overdue suspension
+are planned for future development.
