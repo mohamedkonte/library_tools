@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 fw-bold mb-0">Booking Cart</h1>
+        <a href="{{ url_for('tools_page') }}" class="btn btn-outline-secondary btn-sm">Back to Catalog</a>
+      </div>
+
+      {% if cart_items %}
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Tool</th>
+                <th>Category</th>
+                <th>Duration</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in cart_items %}
+                <tr>
+                  <td class="fw-semibold">{{ item.tool.name }} ({{ item.tool.tool_id }})</td>
+                  <td>{{ item.tool.category }}</td>
+                  <td>{{ item.days }} day(s)</td>
+                  <td>
+                    {% if item.still_available %}
+                      <span class="badge bg-success">Available</span>
+                    {% else %}
+                      <span class="badge bg-danger">Unavailable</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-end">
+                    <form method="post" action="{{ url_for('remove_from_cart', tool_id=item.tool.tool_id) }}">
+                      <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <form method="post" action="{{ url_for('checkout_cart') }}" class="mt-3 text-end">
+          <button type="submit" class="btn btn-success btn-lg">Confirm All Reservations</button>
+        </form>
+      {% else %}
+        <p class="text-muted mb-3">Your booking cart is currently empty.</p>
+        <a href="{{ url_for('tools_page') }}" class="btn btn-success">Browse Available Tools</a>
+      {% endif %}
+    </div>
+  </div>
+
+{% endblock %}

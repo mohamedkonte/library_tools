@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block content %}
+
+  <!-- Hero Section -->
+  <div class="hero-banner shadow-sm mb-4">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <span class="badge bg-warning text-dark mb-2">100% Free for Cedar City Residents</span>
+        <h1 class="display-6 fw-bold mb-3">Borrow Quality Tools Without Buying or Renting</h1>
+        <p class="lead mb-4">
+          The Free Community Library Tools program gives local residents access to power tools,
+          yard &amp; garden equipment, and hand tools for home repairs, seasonal yard care, and DIY projects—completely free of charge.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{{ url_for('tools_page') }}" class="btn btn-light btn-lg fw-semibold text-success">
+            Browse Tool Catalog
+          </a>
+          {% if not current_member %}
+            <a href="{{ url_for('register') }}" class="btn btn-outline-light btn-lg">
+              Register Free Account
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Left Column: What We Do & Borrowing Requirements -->
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="h4 fw-bold text-success mb-3">What We Do</h2>
+          <p class="text-muted">
+            Many households only need specialized tools—like angle grinders, cultivators, or heavy-duty shovels—a few times a year.
+            Instead of paying expensive commercial rental fees, registered community members can check live inventory online,
+            reserve tools in advance, and pick them up at our central facility.
+          </p>
+          <div class="row g-3 mt-2">
+            <div class="col-md-4">
+              <div class="p-3 bg-light rounded-3 h-100">
+                <div class="fw-bold mb-1">1. Browse Live Stock</div>
+                <small class="text-muted">View real-time availability across power, garden, and hand tools.</small>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 bg-light rounded-3 h-100">
+                <div class="fw-bold mb-1">2. Reserve Up to 7 Days</div>
+                <small class="text-muted">Choose a borrowing duration between 1 and 7 days online.</small>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 bg-light rounded-3 h-100">
+                <div class="fw-bold mb-1">3. Pick Up &amp; Return</div>
+                <small class="text-muted">Pick up and return tools in person at the central tool library.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="h4 fw-bold text-success mb-3">Borrowing Requirements &amp; Rules</h2>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item px-0">
+              <strong>Cedar City Residency &amp; Account:</strong> You must register a free community member account and sign in before reserving tools.
+            </li>
+            <li class="list-group-item px-0">
+              <strong>7-Day Maximum Loan Period:</strong> Every tool reservation can be booked for <strong>1 to 7 days</strong> maximum so tools stay available for neighbors.
+            </li>
+            <li class="list-group-item px-0">
+              <strong>Zero Rental Fees or Cash Fines:</strong> Borrowing is 100% free—we never charge rental fees or late cash penalties.
+            </li>
+            <li class="list-group-item px-0">
+              <strong>Overdue Account Suspension Policy:</strong> If a tool is kept past its return due date, borrowing privileges are <strong>automatically suspended</strong> until all overdue tools are returned and inspected by library staff.
+            </li>
+            <li class="list-group-item px-0">
+              <strong>In-Person Pickup &amp; Return:</strong> Home delivery is not offered; all checkouts and returns take place at the central facility.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Login Card or Active Member Status -->
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          {% if current_member %}
+            <h3 class="h5 fw-bold mb-3">Member Dashboard</h3>
+            <p class="mb-2"><strong>Name:</strong> {{ current_member.name }}</p>
+            <p class="mb-2"><strong>Member ID:</strong> {{ current_member.member_id }}</p>
+            <p class="mb-3">
+              <strong>Borrowing Status:</strong>
+              {% if current_member.is_suspended %}
+                <span class="badge bg-danger">Suspended (Overdue Item)</span>
+              {% else %}
+                <span class="badge bg-success">Eligible to Borrow</span>
+              {% endif %}
+            </p>
+            <div class="d-grid gap-2">
+              <a href="{{ url_for('tools_page') }}" class="btn btn-success">Browse &amp; Reserve Tools</a>
+              <a href="{{ url_for('view_cart') }}" class="btn btn-outline-secondary">View Booking Cart ({{ cart_count }})</a>
+            </div>
+          {% else %}
+            <h3 class="h5 fw-bold mb-3">Member Sign In</h3>
+            <form method="post" action="{{ url_for('login') }}">
+              <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email" class="form-control" placeholder="you@example.com" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="Enter password" required />
+              </div>
+              <div class="d-grid">
+                <button type="submit" class="btn btn-success fw-semibold">Sign In</button>
+              </div>
+            </form>
+
+            <hr class="my-4" />
+            <div class="bg-light p-3 rounded-3 small">
+              <div class="fw-bold mb-1">Prototype Test Accounts:</div>
+              <div><strong>Eligible User:</strong> <code>alice@example.com</code> / <code>pass123</code></div>
+              <div><strong>Suspended User:</strong> <code>bob@example.com</code> / <code>pass123</code></div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

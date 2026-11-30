@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="h4 fw-bold mb-2">Create a Community Member Account</h1>
+          <p class="text-muted small mb-4">
+            Free for Cedar City residents. Accounts allow you to reserve tools online for up to 7 days.
+          </p>
+
+          <form method="post" action="{{ url_for('register') }}">
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" name="name" class="form-control" placeholder="Jane Doe" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email Address</label>
+              <input type="email" name="email" class="form-control" placeholder="jane@example.com" required />
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Password</label>
+              <input type="password" name="password" class="form-control" placeholder="Choose a password" required />
+            </div>
+            <div class="d-grid">
+              <button type="submit" class="btn btn-success fw-semibold">Register Free Account</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}
