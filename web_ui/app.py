@@ -1,9 +1,11 @@
+from dotenv import load_dotenv
 import os
 import sys
 from pathlib import Path
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
@@ -13,11 +15,20 @@ from catalog.catalog import ToolCatalogService
 from reservation.reservation import ReservationService
 from data.email_service import EmailService
 
-app = Flask(__name__, 
-        template_folder=str(ROOT_DIR / "templates"),
-        static_folder=str(ROOT_DIR / "static"),
-        )
-app.secret_key = os.getenv("FLASK_SECRET_KEY", "fallback-dev-key")
+load_dotenv(ROOT_DIR / ".env")
+
+app = Flask(
+    __name__,
+    template_folder=str(ROOT_DIR / "templates"),
+    static_folder=str(ROOT_DIR / "static"),
+)
+
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
+
+if not app.secret_key:
+    raise RuntimeError(
+        "FLASK_SECRET_KEY is missing. Please configure your .env file."
+    )
 
 # Wire components together
 repo = LibraryRepository()
