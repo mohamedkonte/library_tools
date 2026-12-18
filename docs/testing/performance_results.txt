@@ -1,0 +1,60 @@
+Request 01: 0.0239 seconds | HTTP 200
+Request 02: 0.0045 seconds | HTTP 200
+Request 03: 0.0034 seconds | HTTP 200
+Request 04: 0.0033 seconds | HTTP 200
+Request 05: 0.0034 seconds | HTTP 200
+Request 06: 0.0037 seconds | HTTP 200
+Request 07: 0.0034 seconds | HTTP 200
+Request 08: 0.0035 seconds | HTTP 200
+Request 09: 0.0043 seconds | HTTP 200
+Request 10: 0.0048 seconds | HTTP 200
+Request 11: 0.0035 seconds | HTTP 200
+Request 12: 0.0039 seconds | HTTP 200
+Request 13: 0.0035 seconds | HTTP 200
+Request 14: 0.0048 seconds | HTTP 200
+Request 15: 0.0048 seconds | HTTP 200
+Request 16: 0.0035 seconds | HTTP 200
+Request 17: 0.0040 seconds | HTTP 200
+Request 18: 0.0033 seconds | HTTP 200
+Request 19: 0.0033 seconds | HTTP 200
+Request 20: 0.0035 seconds | HTTP 200
+Request 21: 0.0053 seconds | HTTP 200
+Request 22: 0.0053 seconds | HTTP 200
+Request 23: 0.0042 seconds | HTTP 200
+Request 24: 0.0032 seconds | HTTP 200
+Request 25: 0.0030 seconds | HTTP 200
+Request 26: 0.0039 seconds | HTTP 200
+Request 27: 0.0032 seconds | HTTP 200
+Request 28: 0.0037 seconds | HTTP 200
+Request 29: 0.0033 seconds | HTTP 200
+Request 30: 0.0039 seconds | HTTP 200
+Request 31: 0.0032 seconds | HTTP 200
+Request 32: 0.0036 seconds | HTTP 200
+Request 33: 0.0036 seconds | HTTP 200
+Request 34: 0.0041 seconds | HTTP 200
+Request 35: 0.0037 seconds | HTTP 200
+Request 36: 0.0032 seconds | HTTP 200
+Request 37: 0.0031 seconds | HTTP 200
+Request 38: 0.0031 seconds | HTTP 200
+Request 39: 0.0030 seconds | HTTP 200
+Request 40: 0.0036 seconds | HTTP 200
+Request 41: 0.0029 seconds | HTTP 200
+Request 42: 0.0029 seconds | HTTP 200
+Request 43: 0.0029 seconds | HTTP 200
+Request 44: 0.0029 seconds | HTTP 200
+Request 45: 0.0032 seconds | HTTP 200
+Request 46: 0.0029 seconds | HTTP 200
+Request 47: 0.0029 seconds | HTTP 200
+Request 48: 0.0109 seconds | HTTP 200
+Request 49: 0.0031 seconds | HTTP 200
+Request 50: 0.0030 seconds | HTTP 200
+
+===== NFR-1 PERFORMANCE RESULTS =====
+Total tools: 100
+Total requests: 50
+Successful requests: 50
+Minimum time: 0.0029 seconds
+Maximum time: 0.0239 seconds
+Average time: 0.0041 seconds
+Requests within 2 seconds: 50
+Performance check: PASS

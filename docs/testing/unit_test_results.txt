@@ -1,0 +1,15 @@
+test_invalid_authentication (test_account.TestAccountService.test_invalid_authentication) ... ok
+test_register_member (test_account.TestAccountService.test_register_member) ... ok
+test_suspended_member (test_account.TestAccountService.test_suspended_member) ... ok
+test_valid_authentication (test_account.TestAccountService.test_valid_authentication) ... ok
+test_available_tool (test_catalog.TestToolCatalogService.test_available_tool) ... ok
+test_unavailable_tool (test_catalog.TestToolCatalogService.test_unavailable_tool) ... ok
+test_correct_due_date (test_reservation.TestReservationService.test_correct_due_date) ... ok
+test_duplicate_reservation (test_reservation.TestReservationService.test_duplicate_reservation) ... ok
+test_invalid_borrow_duration (test_reservation.TestReservationService.test_invalid_borrow_duration) ... ok
+test_successful_reservation (test_reservation.TestReservationService.test_successful_reservation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 5.142s
+
+OK
